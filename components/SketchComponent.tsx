@@ -2,7 +2,7 @@ import { memo } from 'react';
 import p5Types from 'p5';
 import dynamic from 'next/dynamic';
 
-const Sketch = dynamic(import('react-p5'), {
+const Sketch = dynamic(() => import('react-p5'), {
   loading: () => <>loading...</>,
   ssr: false,
 });
@@ -18,13 +18,13 @@ type SourceProps = {
 
 
 const SketchComponent = memo<SourceProps>(function sketch({
-    instancedSetup,
-    instancedDraw,
-    prevCode,
-    isExecutable,
-    canvasWidth,
-    canvasHeight
-  }) {
+  instancedSetup,
+  instancedDraw,
+  prevCode,
+  isExecutable,
+  canvasWidth,
+  canvasHeight
+}) {
 
   const width = canvasWidth;
   const height = canvasHeight;
@@ -55,12 +55,12 @@ const SketchComponent = memo<SourceProps>(function sketch({
   const d = (p5: p5Types) => {
     let keyIsPressed = p5.keyIsPressed;
     if (isExecutable && instancedDraw !== '') {
-        try {
-          eval(instancedDraw);
-        } catch (e: any) {
-          console.log(e);
-        }
+      try {
+        eval(instancedDraw);
+      } catch (e: any) {
+        console.log(e);
       }
+    }
   };
 
   return (
