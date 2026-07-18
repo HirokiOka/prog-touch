@@ -1,6 +1,7 @@
 import { format } from 'date-fns';
-import ja from 'date-fns/locale/ja';
-import { utcToZonedTime, zonedTimeToUtc } from 'date-fns-tz';
+import { ja } from 'date-fns/locale';
+// date-fns-tz v3 でリネーム: utcToZonedTime -> toZonedTime, zonedTimeToUtc -> fromZonedTime
+import { toZonedTime } from 'date-fns-tz';
 
 type UserActionData = {
   'state': string;
@@ -9,12 +10,12 @@ type UserActionData = {
   'problemId': string;
 };
 
-export async function postData (userActionData: UserActionData) {
+export async function postData(userActionData: UserActionData) {
   const currentTime = new Date();
-  const jstTime = utcToZonedTime(currentTime, 'Asia/Tokyo');
+  const jstTime = toZonedTime(currentTime, 'Asia/Tokyo');
   const formattedJstTime = format(jstTime,
-                                  'yyyy-MM-dd HH:mm:ssXXX',
-                                  { locale: ja });
+    'yyyy-MM-dd HH:mm:ssXXX',
+    { locale: ja });
   let userName = 'anonymous';
   if (typeof sessionStorage !== "undefined" && sessionStorage.getItem('userName') !== null) {
     userName = sessionStorage.getItem('userName') ?? 'anonymous';
@@ -27,7 +28,7 @@ export async function postData (userActionData: UserActionData) {
     'action_type': userActionData.actionType,
     'problem_id': userActionData.problemId
   };
-  const res = await fetch('/api/click',{
+  const res = await fetch('/api/click', {
     method: 'POST',
     body: JSON.stringify(bodyData)
   });
