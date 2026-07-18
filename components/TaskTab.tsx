@@ -14,6 +14,7 @@ interface SolutionProps {
     choices: string[];
     optionType: string;
     isExecutable: boolean;
+    instancedGlobals: string;
     instancedSetup: string;
     instancedDraw: string;
     setupFunction: string;
@@ -50,6 +51,7 @@ const TaskTab: FC<SolutionProps> =  ({
   const drawFunction = problemData.drawFunction;
   const prevCode = problemData.prevCode;
   const prevViewCode = problemData.prevViewCode;
+  const instancedGlobals = problemData.instancedGlobals;
   const instancedSetup = problemData.instancedSetup;
   const instancedDraw = problemData.instancedDraw;
   const diffLines = calcDiffLineNumbers(prevViewCode, setupFunction);
@@ -123,7 +125,8 @@ const TaskTab: FC<SolutionProps> =  ({
           <div className="top">
             <p>あなたの出力: </p>
             <SketchComponent
-              key={instancedSetup}
+              key={instancedGlobals + instancedSetup}
+              instancedGlobals={instancedGlobals}
               instancedSetup={instancedSetup}
               instancedDraw={instancedDraw}
               isExecutable={isExecutable}

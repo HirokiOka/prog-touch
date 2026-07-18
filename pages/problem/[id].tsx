@@ -18,6 +18,7 @@ type ProblemData = {
   choices: string[];
   optionType: string;
   isExecutable: boolean;
+  instancedGlobals: string;
   instancedSetup: string;
   instancedDraw: string;
   setupFunction: string;
@@ -39,6 +40,7 @@ export default function ProblemOne(data: any) {
   const [prevViewCode, setPrevViewCode] = useState("");
   const problemText: string = data.problem;
   const problemId: string = data.problemId;
+  const instancedGlobals: string = data.instancedGlobals;
   const instancedSetup: string = data.instancedSetup;
   const instancedDraw: string = data.instancedDraw;
   const isExecutable: boolean = data.isExecutable;
@@ -53,6 +55,7 @@ export default function ProblemOne(data: any) {
     choices: [...data.choices],
     optionType: data.optionType,
     isExecutable: isExecutable,
+    instancedGlobals: instancedGlobals,
     instancedSetup: instancedSetup,
     instancedDraw: instancedDraw,
     setupFunction: data.setupFunction,
@@ -86,7 +89,8 @@ export default function ProblemOne(data: any) {
     problemState: string,
     problemId: string
   ) => {
-    if (isExecutable) setPrevCode(instancedSetup);
+    // 非実行状態で直前の描画を再現するため、永続宣言＋setup本体をまとめて退避する
+    if (isExecutable) setPrevCode(instancedGlobals + instancedSetup);
     setPrevViewCode(data.setupFunction);
     updateSessionStorage(choiceText, optionType);
     const userActionData = {

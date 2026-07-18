@@ -81,6 +81,9 @@ export const getProblemData = async (context: any, id: string) => {
 
   let setupAst: any = '';
   let instancedSetup: string = '';
+  // setup関数より前のトップレベル宣言（例: let size=50; let count=0; ...）を分離したもの。
+  // これらは「永続変数」として setup/draw で共有され、フレームをまたいで保持される。
+  let instancedGlobals: string = '';
 
   try {
     setupAst = parseScript(setupFunction);
@@ -112,19 +115,29 @@ cnv.style("height", "${viewHeight}px");
         setupFuncIdx = declaredFunctions.findIndex(e => e == 'setup');
       }
     }
+    // setup関数より前の文（= 永続変数の宣言）を先に取り出す。
+    // setupFuncIdx===0（前に宣言なし）の場合はループが回らず空文字のまま。
+    let globalsSource = '';
+    for (let i = 0; i < setupFuncIdx; i++) {
+      globalsSource += generate(setupAst.body[i]) + '\n';
+    }
+
+    // setup関数より後ろに宣言された文（例: problem_07 の star() などヘルパー関数）
     let snippet = '';
     for (let i = setupFuncIdx+1; i < setupAst.body.length; i++) {
       snippet += '\n' + generate(setupAst.body[i]);
     }
 
+    // setup本体（createCanvas 等）だけを body に残す。永続宣言(globals)は含めない。
     if (setupFuncIdx === 0) {
       setupAst.body = setupAst.body[setupFuncIdx].body.body;
     } else {
       const setupFuncBody = setupAst.body[setupFuncIdx].body;
       const cnvDeclaration = setupFuncBody.body[0];
-      setupAst.body[setupFuncIdx] = cnvDeclaration;
+      setupAst.body = [cnvDeclaration];
     }
 
+    instancedGlobals = globalsSource;
     instancedSetup = (setupAst !== '') ? generate(setupAst) : '';
     instancedSetup += snippet;
     instancedSetup += resizeSnippet;
@@ -157,7 +170,6 @@ cnv.style("height", "${viewHeight}px");
   const message = problemDataContent.message ?? '';
   const isExecutable = problemDataContent.isExecutable ?? true;
 
-  console.log(instancedSetup);
   return {
     props : {
       id: id,
@@ -171,6 +183,7 @@ cnv.style("height", "${viewHeight}px");
       isExecutable: isExecutable,
       setupFunction: setupFunction,
       drawFunction: drawFunction,
+      instancedGlobals: instancedGlobals,
       instancedSetup: instancedSetup,
       instancedDraw: instancedDraw,
       choices: problemDataContent.choices,
