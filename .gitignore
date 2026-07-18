@@ -37,6 +37,7 @@ next-env.d.ts
 
 memo.txt
 UPGRADE_PLAN.md
+BRANCH_NOTES.md
 /scripts
 /public/data/en-policy-problem
 /archive
