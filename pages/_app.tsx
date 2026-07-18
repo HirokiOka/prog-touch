@@ -1,4 +1,4 @@
-import 'styles/globals.scss';
+import 'styles/globals.css';
 import type { AppProps } from 'next/app';
 import { Noto_Sans_JP } from 'next/font/google';
 import ProgHead from 'components/ProgHead';
