@@ -23,10 +23,10 @@
     "p5": "^1.6.0",
     "react": "18.2.0",
     "react-dom": "18.2.0",
-    "react-p5": "^1.3.33",
+    "react-p5": "^1.4.1",
     "react-syntax-highlighter": "^15.5.0",
-    "sass": "^1.59.2",
-    "sharp": "^0.32.4",
+    "sass": "^1.101.0",
+    "sharp": "^0.32.6",
     "typescript": "4.9.5"
   },
   "devDependencies": {
@@ -35,11 +35,11 @@
     "@types/esprima": "^4.0.3",
     "@types/estraverse": "^5.1.2",
     "@types/react-syntax-highlighter": "^15.5.6",
-    "autoprefixer": "^10.4.14",
-    "escodegen": "^2.0.0",
+    "autoprefixer": "^10.5.4",
+    "escodegen": "^2.1.0",
     "esprima": "^4.0.1",
-    "postcss": "^8.4.21",
-    "react-tabs": "^6.0.0",
+    "postcss": "^8.5.19",
+    "react-tabs": "^6.1.1",
     "tailwindcss": "^3.2.7"
   }
 }

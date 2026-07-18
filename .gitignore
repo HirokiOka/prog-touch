@@ -36,6 +36,7 @@ yarn-error.log*
 next-env.d.ts
 
 memo.txt
+UPGRADE_PLAN.md
 /scripts
 /public/data/en-policy-problem
 /archive
